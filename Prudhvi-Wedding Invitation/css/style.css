@@ -1,0 +1,861 @@
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; width: 100%; max-width: 100%; overflow-x: hidden; }
+body {
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  color: #512333;
+  background: #fff8f0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 19px;
+}
+h1, h2, h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 500;
+  margin: .25em 0;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+p { line-height: 1.55; overflow-wrap: break-word; }
+img { max-width: 100%; display: block; }
+button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.telugu { font-family: "Noto Serif Telugu", serif; }
+
+/* Music Button (on/off toggle with animated glow while playing & mute slash when off) */
+.music-control {
+  position: fixed;
+  z-index: 30;
+  right: 15px;
+  top: max(14px, env(safe-area-inset-top));
+  display: grid;
+  place-items: center;
+  border: 1.5px solid #d7b36e;
+  background: #8d1c39;
+  color: #fff8eb;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, .24);
+  transition: transform .2s, background .2s, opacity .2s;
+}
+.music-control:hover { transform: scale(1.07); background: #a52447; }
+.music-control:focus-visible { outline: 3px solid #f0ca78; outline-offset: 3px; }
+.music-control.is-playing {
+  animation: musicPulse 2s ease-in-out infinite;
+}
+.music-control.is-muted {
+  opacity: .84;
+  background: #61152a;
+}
+.music-control.is-muted::after {
+  content: "";
+  position: absolute;
+  width: 28px;
+  height: 2.5px;
+  background: #f5d896;
+  border-radius: 2px;
+  transform: rotate(-45deg);
+  box-shadow: 0 0 0 1px #61152a;
+  pointer-events: none;
+}
+@keyframes musicPulse {
+  0%, 100% { box-shadow: 0 5px 15px rgba(0, 0, 0, .24), 0 0 0 0 rgba(235, 194, 108, .55); }
+  50% { box-shadow: 0 5px 15px rgba(0, 0, 0, .24), 0 0 0 9px rgba(235, 194, 108, 0); }
+}
+.music-hint {
+  position: fixed;
+  z-index: 29;
+  right: 68px;
+  top: max(22px, calc(env(safe-area-inset-top) + 8px));
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #d7b36e;
+  background: rgba(97, 21, 42, .94);
+  color: #fff6e4;
+  font: 600 11px Arial, sans-serif;
+  letter-spacing: .5px;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .22);
+  transition: opacity .3s ease, transform .3s ease;
+}
+.music-hint[hidden] { display: none; }
+@media (max-width: 680px) {
+  .music-hint { right: 58px; top: max(18px, calc(env(safe-area-inset-top) + 6px)); font-size: 10px; padding: 5px 10px; }
+}
+
+/* Cover / Opening Page */
+.opening {
+  min-height: 100svh;
+  min-height: 100dvh;
+  padding: 66px 18px 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fff9f4, #f9e7e3 55%, #fff9f4);
+}
+.opening::before, .opening::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 2px solid #a51e3e;
+  pointer-events: none;
+}
+.opening::after { inset: 19px; border: 1px solid #d7a75b; }
+.top-garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 12px;
+  background: #941c39;
+  color: #fff1e3;
+  letter-spacing: 8px;
+  font-size: 19px;
+  white-space: nowrap;
+}
+.opening-card {
+  position: relative;
+  width: min(100%, 520px);
+  margin-top: 12px;
+  padding: 36px 24px 24px;
+  background: #fffdf8;
+  border: 7px double #b98746;
+  outline: 1px solid #e2c99e;
+  box-shadow: 0 14px 40px #76213a20;
+}
+.opening-card::before, .opening-card::after {
+  content: "❀";
+  position: absolute;
+  color: #a91f43;
+  font-size: 28px;
+}
+.opening-card::before { top: 7px; left: 10px; }
+.opening-card::after { bottom: 5px; right: 10px; }
+.invocation { color: #9b1e3e; margin-top: 0; }
+.ganesha-mark { font-size: 40px; color: #b07b2f; margin: 10px 0; }
+.tiny-caps, .eyebrow { font: 600 11px Arial, sans-serif; letter-spacing: 3px; color: #a36d36; }
+.opening h1 { font-size: clamp(30px, 7vw, 48px); color: #9c1e3e; font-style: italic; }
+.opening-copy { max-width: 330px; margin: 10px auto; }
+.couple-names {
+  margin: 14px auto 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  text-align: center;
+}
+.couple-name {
+  margin: 0;
+  color: #9c1e3e;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(31px, 7vw, 48px);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.2;
+  opacity: 0;
+  animation: coupleNameReveal .9s cubic-bezier(.2, .7, .2, 1) forwards;
+}
+.couple-name.bride-name { animation-delay: .45s; }
+.couple-ampersand {
+  color: #bd8a3c;
+  font: italic 27px "Cormorant Garamond", Georgia, serif;
+  line-height: 1.1;
+  opacity: 0;
+  animation: coupleNameReveal .7s ease .3s forwards;
+}
+@keyframes coupleNameReveal {
+  from { opacity: 0; transform: translateY(15px); filter: blur(3px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+.nickname { margin: 0; color: #95613c; }
+.names-telugu { line-height: 1.9; color: #7e263b; }
+.gold-medallion {
+  margin: 15px auto;
+  border-top: 1px solid #c49a4d;
+  border-bottom: 1px solid #c49a4d;
+  color: #bd8a3c;
+  padding: 8px;
+}
+.date-line { letter-spacing: 4px; color: #8c1c38; font-weight: 600; }
+.lotus-row { font-size: 26px; margin: 14px 0 4px; }
+
+/* Base Page Sections */
+.page-section {
+  padding: 72px 20px;
+  position: relative;
+  text-align: center;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.section-inner { width: min(100%, 820px); margin: 0 auto; }
+.section-body {
+  width: min(100%, 920px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+}
+.section-inner h2, .ceremony-copy h2, .portrait-copy h2 {
+  font-size: clamp(30px, 5vw, 48px);
+}
+
+/* Portrait Sections (Groom & Bride) */
+.portrait-section { background: #f9eee4; padding: 64px max(5vw, 20px); }
+.bride-section { background: #f5e4e1; }
+.portrait-copy { max-width: 350px; text-align: left; }
+.bride-section .portrait-copy { text-align: left; }
+.portrait-copy h2 { color: #8c1b39; }
+.royal-portrait {
+  flex: 0 0 auto;
+  width: min(40vw, 355px);
+  aspect-ratio: 9 / 12;
+  overflow: hidden;
+  border: 9px solid #fff8eb;
+  outline: 2px solid #c59a50;
+  box-shadow: 0 18px 35px #5d25302b;
+  background: #fff8eb;
+}
+.royal-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Ceremony Sections (Upanayanam & Haldi) */
+.ceremony-section { background: #fff8ef; padding: 64px max(5vw, 20px); }
+.ceremony-copy { max-width: 390px; text-align: left; }
+.ceremony-copy h2 { color: #8c1b39; }
+.ceremony-art {
+  flex: 0 0 auto;
+  overflow: hidden;
+  padding: 0;
+  border: 8px double #d4ad63;
+  border-radius: 18px;
+  background: #f8e7ce;
+  box-shadow: 0 16px 34px rgba(95, 42, 32, .2);
+}
+.ceremony-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Upanayanam: portrait crop from top trims the bottom-right sparkle cleanly */
+.upanayanam-art {
+  width: min(42vw, 320px);
+  aspect-ratio: 4 / 5;
+}
+.upanayanam-art img {
+  object-position: center top;
+}
+
+/* Haldi: properly proportioned frame anchored to bottom so the smiling subject,
+   marigold garlands, and brass bowls sit centered and balanced with zero watermark */
+.haldi-section {
+  background: linear-gradient(160deg, #fff8de, #ffeeb3 55%, #fff6d1);
+}
+.haldi-art {
+  width: min(44vw, 370px);
+  aspect-ratio: 1.08 / 1;
+  border-color: #d49b2f;
+  background: #fff6d5;
+  box-shadow: 0 18px 38px rgba(138, 92, 18, .22), inset 0 0 0 3px #fff8e2;
+}
+.haldi-art img {
+  object-position: center bottom;
+}
+.haldi-section .event-detail {
+  background: #fff9e6;
+  border-left-color: #c98f24;
+}
+
+.event-detail {
+  display: grid;
+  gap: 6px;
+  margin-top: 22px;
+  padding: 15px 18px;
+  border-left: 3px solid #b88a48;
+  background: #f6eadb;
+}
+
+/* Save the Date — Interactive Royal Gold-Foil Scratch Cards (Page 5) */
+.save-date {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(168, 124, 58, .24), transparent 55%),
+    radial-gradient(ellipse at 15% 85%, rgba(141, 28, 57, .35), transparent 50%),
+    linear-gradient(160deg, #1b153c 0%, #261b4d 50%, #171030 100%);
+  color: #fff5e9;
+}
+.save-date h2 {
+  font-size: clamp(34px, 6.5vw, 54px);
+  color: #f7dfa3;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, .35);
+}
+.save-date .eyebrow { color: #e2be72; }
+.scratch-hint { color: #e3d3ee; margin: 6px auto 12px; max-width: 460px; font-size: 18px; }
+.scratch-progress {
+  display: inline-block;
+  padding: 6px 16px;
+  margin-bottom: 22px;
+  border: 1px solid rgba(232, 198, 120, .45);
+  border-radius: 999px;
+  background: rgba(255, 248, 228, .08);
+  color: #f6dba0;
+  font: 600 11px Arial, sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.scratch-stage { width: 100%; max-width: 740px; margin: 0 auto; }
+.scratch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  margin: 0 auto;
+}
+.scratch-card {
+  position: relative;
+  aspect-ratio: 1 / 1.06;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #eccb7c;
+  background: linear-gradient(145deg, #fffdf4 0%, #f5dfb0 48%, #fff6e0 100%);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .46), inset 0 0 0 5px #fffaf0, inset 0 0 0 7px #c59643;
+  display: grid;
+  place-items: center;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.scratch-card:hover:not(.is-revealed) { transform: translateY(-4px); }
+.scratch-card:focus-visible { outline: 3px solid #f2cf78; outline-offset: 4px; }
+.scratch-card.is-revealed {
+  cursor: default;
+  animation: foilGlow 1.1s ease forwards;
+}
+.scratch-card.is-revealed::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .65), transparent);
+  pointer-events: none;
+  animation: shimmerSweep 1.15s ease .1s 1 both;
+}
+.scratch-card .revealed {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  padding: 16px 10px;
+  text-align: center;
+  color: #6b1d36;
+}
+.revealed-tag {
+  font: 700 9px Arial, sans-serif;
+  letter-spacing: 2.2px;
+  color: #9e6b29;
+  margin-bottom: 2px;
+}
+.scratch-card .revealed strong {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(32px, 4.2vw, 48px);
+  font-weight: 700;
+  line-height: 1;
+  color: #7d1935;
+}
+.scratch-card .revealed strong.couple-reveal-name {
+  font-size: clamp(20px, 2.5vw, 27px);
+  letter-spacing: 1px;
+  line-height: 1.15;
+}
+.scratch-card .revealed small {
+  font: 700 11px Arial, sans-serif;
+  letter-spacing: 2px;
+  color: #8c5a1f;
+  margin-top: 2px;
+}
+.scratch-card .revealed small.couple-reveal-amp {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: 0;
+  margin: 0;
+  color: #b47e31;
+}
+.revealed-sub {
+  font-style: italic;
+  font-size: 16px;
+  color: #7b4651;
+  margin-top: 2px;
+}
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  transition: opacity .55s ease, transform .55s ease;
+}
+.scratch-card.is-revealed .scratch-canvas {
+  opacity: 0;
+  transform: scale(1.08);
+  pointer-events: none;
+}
+.foil-sparkle {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle, rgba(255, 240, 178, .85) 0%, rgba(235, 187, 82, .35) 40%, transparent 72%);
+}
+.scratch-card.is-revealed .foil-sparkle { animation: sparkleBurst .85s ease forwards; }
+
+.scratch-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+.scratch-reveal-all, .scratch-reset-btn {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(236, 203, 124, .6);
+  background: rgba(255, 245, 220, .1);
+  color: #f8dfa4;
+  font: 600 11px Arial, sans-serif;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: background .25s, transform .25s;
+}
+.scratch-reveal-all:hover, .scratch-reset-btn:hover {
+  background: rgba(236, 203, 124, .24);
+  transform: translateY(-2px);
+}
+.scratch-finale {
+  margin: 24px auto 0;
+  padding: 22px 20px;
+  max-width: 560px;
+  border-radius: 12px;
+  border: 1px solid #e6c271;
+  background: linear-gradient(145deg, rgba(141, 28, 57, .75), rgba(66, 18, 42, .85));
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .38);
+  animation: finaleRise .65s cubic-bezier(.2, .8, .2, 1) both;
+}
+.finale-ornament { color: #f0ca78; margin: 0 0 6px; letter-spacing: 6px; }
+.scratch-finale h3 {
+  margin: 0;
+  font-size: clamp(20px, 3.2vw, 27px);
+  color: #fff6e4;
+  font-style: italic;
+}
+.finale-date { margin: 8px 0 14px; color: #f2d599; font: 600 12px Arial, sans-serif; letter-spacing: 1.5px; }
+.calendar-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border: 1px solid #f0ce82;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #e5be6e, #c79541);
+  color: #3a0f1f;
+  font: 700 11px Arial, sans-serif;
+  letter-spacing: 1.8px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .28);
+  transition: transform .2s, filter .2s;
+}
+.calendar-button:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.save-blessing { margin-top: 22px; color: #f2d8a8; }
+
+/* Muhurtham & Countdown */
+.muhurtham { background: #f8eee0; color: #64253a; }
+.muhurtham h2 { font-size: clamp(34px, 6.5vw, 52px); color: #8c1b39; }
+.muhurtham-box {
+  max-width: 560px;
+  margin: 24px auto;
+  padding: 24px 20px;
+  background: #fffaf0;
+  border: 1px solid #bd914e;
+  box-shadow: 0 12px 28px #6b3a2018;
+}
+.muhurtham-box .telugu { display: block; color: #8d1c39; font-size: 22px; margin-bottom: 12px; }
+.muhurtham-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.muhurtham-tile {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: linear-gradient(145deg, #fffdf7, #f4e4c8);
+  border: 2px solid #bd914e;
+  box-shadow: inset 0 0 0 4px #fffaf0, inset 0 0 0 5px #e2c58d;
+  color: #64253a;
+  min-width: 0;
+}
+.muhurtham-tile strong { font: 600 clamp(19px, 3vw, 26px) "Playfair Display", Georgia, serif; color: #6b2038; white-space: nowrap; }
+.muhurtham-tile b { font: 600 clamp(30px, 5vw, 42px) "Playfair Display", Georgia, serif; color: #8d1c39; line-height: 1; }
+.muhurtham-tile small { font: 600 14px Arial, sans-serif; letter-spacing: 2px; color: #9a6b2d; }
+.muhurtham-tile span { font: 12px Arial, sans-serif; letter-spacing: 1px; color: #74414a; }
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 560px;
+  margin: 28px auto 0;
+}
+.countdown div {
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+  background: linear-gradient(145deg, #8d1c39, #5d142b);
+  color: #fff8eb;
+  border: 2px solid #d7b36e;
+  box-shadow: inset 0 0 0 4px #8d1c39, inset 0 0 0 5px #e4c47c;
+}
+.countdown strong { font: 600 clamp(22px, 4vw, 34px) "Playfair Display", Georgia, serif; color: #fff8eb; }
+.countdown span { font: 600 10px Arial, sans-serif; letter-spacing: 1px; color: #f7dfaa; }
+
+/* Venue Section */
+.venue-section { background: #f5e8dc; }
+.venue-card {
+  max-width: 520px;
+  margin: 24px auto;
+  padding: 30px 22px;
+  border: 1px solid #c49a50;
+  background: #fffaf2;
+  box-shadow: 0 10px 28px #63233a18;
+}
+.temple-mark { font-size: 52px; color: #a21f3e; }
+.venue-card h3 { font-size: 26px; color: #8b1c39; }
+.dinner-detail {
+  margin: 22px auto 4px;
+  padding: 16px 12px 10px;
+  max-width: 320px;
+  border-top: 1px solid #d2ae6d;
+  background: linear-gradient(180deg, #fff7e8, transparent);
+}
+.dinner-detail h4 { margin: 0 0 6px; color: #8b1c39; font: italic 500 28px Georgia, serif; }
+.dinner-detail p { margin: 3px 0 0; color: #684638; }
+.dinner-detail strong { color: #9b1c3b; }
+.gold-button {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 13px 24px;
+  border: 1px solid #d9b86e;
+  background: #8c1c39;
+  color: #fff8eb;
+  text-decoration: none;
+  letter-spacing: 1.5px;
+  font: 600 12px Arial, sans-serif;
+  border-radius: 2px;
+  transition: background .2s, transform .2s;
+}
+.gold-button:hover { background: #a82447; transform: translateY(-2px); }
+
+/* Footer & Share Actions */
+.footer {
+  padding: 64px 20px;
+  text-align: center;
+  background: linear-gradient(160deg, #641932, #461023);
+  color: #fff1df;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.footer h2 { font-size: clamp(24px, 5vw, 38px); }
+.footer h2 span { color: #d8b263; }
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+.share-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border: 1px solid #d9b86e;
+  border-radius: 3px;
+  background: transparent;
+  color: #fff8eb;
+  text-decoration: none;
+  letter-spacing: 1.4px;
+  font: 600 11px Arial, sans-serif;
+  cursor: pointer;
+  transition: transform .2s, background .2s, box-shadow .2s;
+}
+.share-button:hover { transform: translateY(-2px); background: rgba(255, 248, 232, .12); }
+.share-button.share-primary { background: #8c1c39; }
+.share-button.share-primary:hover { background: #a62547; }
+.share-button.share-whatsapp { background: #1f6d49; border-color: #79d4a6; }
+.share-button.share-whatsapp:hover { background: #268659; }
+.share-button.is-success {
+  background: #245b43;
+  border-color: #e8c878;
+  color: #fff8e9;
+  box-shadow: 0 0 0 3px #e8c87835, 0 8px 22px #0002;
+}
+.share-toast {
+  min-height: 22px;
+  margin: 14px 0 0;
+  color: #f3d796;
+  font: 600 12px Arial, sans-serif;
+  letter-spacing: .8px;
+}
+
+/* Navigation Button Bar (Centered cleanly beneath every page's content) */
+.page-nav-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  margin-top: 34px;
+}
+.reveal-next-button, .reveal-previous-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 14px 24px;
+  min-width: 168px;
+  border-radius: 2px;
+  font: 600 11px Arial, sans-serif;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: transform .25s, box-shadow .25s, background .25s;
+}
+.reveal-next-button {
+  border: 1px solid #d9b86e;
+  background: linear-gradient(135deg, #8d1c39, #5d142b);
+  color: #fff8eb;
+  box-shadow: 0 8px 22px #4c102c30;
+}
+.reveal-next-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px #4c102c45;
+  background: linear-gradient(135deg, #a52b4b, #711a36);
+}
+.reveal-previous-button {
+  border: 1px solid #c8a45f;
+  background: linear-gradient(135deg, #f8edd9, #fffaf0);
+  color: #7c1a37;
+  box-shadow: 0 7px 18px #4c102c20;
+}
+.reveal-previous-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 11px 23px #4c102c35;
+}
+.reveal-next-button:focus-visible, .reveal-previous-button:focus-visible {
+  outline: 3px solid #d8ad60;
+  outline-offset: 4px;
+}
+.opening > .page-nav-actions { margin-top: 18px; }
+
+/* Curtain Transition */
+.step-mode main .page-section,
+.step-mode .footer { display: none; }
+.step-mode .opening.is-hidden-cover { display: none; }
+.step-mode main .page-section.is-active,
+.step-mode .footer.is-active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: screenArrive .55s ease both;
+}
+@keyframes screenArrive {
+  from { opacity: .45; transform: scale(.99); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.curtain-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  visibility: hidden;
+  overflow: hidden;
+}
+.curtain-transition.is-running { visibility: visible; }
+.curtain-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 51%;
+  will-change: transform;
+  background-color: #801832;
+  background-image:
+    radial-gradient(ellipse at 50% 15%, #c34b62 0, transparent 38%),
+    repeating-linear-gradient(90deg, #641127 0, #8e1d3b 9%, #a52a49 17%, #71152f 25%);
+  box-shadow: inset 0 0 45px #350817aa;
+  transition: transform .68s cubic-bezier(.7, 0, .2, 1);
+}
+.curtain-panel::before {
+  content: "✿  ❀  ✿  ❀  ✿  ❀  ✿";
+  position: absolute;
+  top: 8%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: #f3d99a;
+  font-size: clamp(16px, 3vw, 36px);
+  letter-spacing: 8px;
+  text-shadow: 0 2px 5px #3b091c;
+}
+.curtain-panel::after {
+  content: "❧";
+  position: absolute;
+  top: 45%;
+  color: #e9c77e;
+  font-size: clamp(50px, 10vw, 125px);
+  text-shadow: 0 4px 10px #3b091c;
+}
+.curtain-left { left: 0; border-right: 3px solid #d6ae64; transform: translateX(-101%); }
+.curtain-right { right: 0; border-left: 3px solid #d6ae64; transform: translateX(101%); }
+.curtain-left::after { right: 12%; }
+.curtain-right::after { left: 12%; transform: scaleX(-1); }
+.curtain-transition.is-closed .curtain-left,
+.curtain-transition.is-closed .curtain-right { transform: translateX(0); }
+.curtain-center-flower {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(.5);
+  opacity: 0;
+  color: #f4d58f;
+  font-size: clamp(38px, 8vw, 86px);
+  text-shadow: 0 3px 12px #300817;
+  transition: opacity .22s, transform .3s;
+}
+.curtain-transition.is-closed .curtain-center-flower {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) and (min-width: 681px) {
+  .section-body { gap: 28px; }
+  .royal-portrait { width: 38vw; }
+  .haldi-art { width: 42vw; }
+  .upanayanam-art { width: 38vw; }
+}
+
+@media (max-width: 680px) {
+  body { font-size: 17px; }
+  .opening { padding: 62px 14px 24px; }
+  .top-garland { padding: 10px 5px; font-size: 14px; letter-spacing: 3px; }
+  .opening::before { inset: 7px; }
+  .opening::after { inset: 13px; }
+  .opening-card { width: 100%; max-width: 440px; padding: 26px 14px 20px; border-width: 5px; }
+  .opening h1 { font-size: clamp(28px, 8vw, 39px); }
+  .opening-copy { font-size: 15px; max-width: 290px; }
+  .tiny-caps, .eyebrow { font-size: 10px; letter-spacing: 2px; }
+  .date-line { font-size: 14px; letter-spacing: 2px; }
+  .names-telugu { font-size: 17px; }
+  .lotus-row { font-size: 22px; margin: 10px 0 4px; }
+  .music-control { right: 10px; width: 42px; height: 42px; font-size: 18px; }
+
+  .page-section { padding: 48px 16px; min-height: 100svh; }
+  .section-body { flex-direction: column; gap: 22px; }
+  .bride-section .royal-portrait { order: 0; }
+  .bride-section .portrait-copy { order: 1; }
+  .portrait-copy, .ceremony-copy { text-align: center; max-width: 380px; width: 100%; }
+  .royal-portrait { width: min(80vw, 310px); border-width: 6px; }
+  .upanayanam-art { width: min(76vw, 290px); aspect-ratio: 4 / 5; }
+  .haldi-art { width: min(88vw, 335px); aspect-ratio: 1.08 / 1; }
+  .event-detail { text-align: center; border-left: 0; border-top: 3px solid #b88a48; }
+  .haldi-section .event-detail { border-top-color: #c98f24; }
+
+  /* Mobile Save the Date: 2 crisp top cards + 1 centered couple banner card (no empty slot!) */
+  .scratch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 390px;
+  }
+  .scratch-card { aspect-ratio: 1 / 1.02; }
+  .scratch-card.scratch-card-couple {
+    grid-column: 1 / -1;
+    width: min(100%, 265px);
+    justify-self: center;
+    aspect-ratio: 4 / 2.6;
+  }
+  .scratch-card .revealed strong { font-size: clamp(28px, 8vw, 36px); }
+  .scratch-card .revealed strong.couple-reveal-name { font-size: 20px; }
+  .scratch-card .revealed small { font-size: 10px; }
+  .revealed-sub { font-size: 14px; }
+
+  .muhurtham-box { padding: 18px 12px; }
+  .muhurtham-tiles { gap: 9px; }
+  .muhurtham-tile { padding: 8px; }
+  .muhurtham-tile strong { font-size: clamp(16px, 4.3vw, 21px); }
+  .muhurtham-tile b { font-size: clamp(26px, 7vw, 35px); }
+  .countdown { gap: 6px; max-width: 360px; }
+  .countdown div { padding: 8px 3px; }
+  .countdown strong { font-size: clamp(19px, 5vw, 25px); }
+  .countdown span { font-size: 9px; letter-spacing: .5px; }
+
+  .venue-card { padding: 24px 14px; }
+  .venue-card h3 { font-size: 22px; }
+
+  .share-actions { flex-direction: column; width: min(100%, 280px); margin-left: auto; margin-right: auto; }
+  .share-button { width: 100%; min-height: 46px; }
+
+  .page-nav-actions { flex-direction: column-reverse; gap: 10px; margin-top: 26px; }
+  .reveal-next-button, .reveal-previous-button { width: min(100%, 270px); min-height: 48px; }
+
+  .curtain-panel { transition-duration: .58s; }
+  .curtain-panel::before { font-size: clamp(12px, 4vw, 22px); letter-spacing: 2px; top: 12%; }
+  .curtain-panel::after { font-size: clamp(40px, 13vw, 72px); }
+  .curtain-center-flower { font-size: clamp(34px, 11vw, 58px); }
+}
+
+@media (max-width: 360px) {
+  .opening-card { padding-left: 10px; padding-right: 10px; }
+  .top-garland { font-size: 12px; letter-spacing: 2px; }
+  .scratch-grid { gap: 9px; }
+  .muhurtham-tile strong { font-size: 15px; }
+  .countdown { gap: 4px; }
+  .countdown span { font-size: 8px; }
+}
